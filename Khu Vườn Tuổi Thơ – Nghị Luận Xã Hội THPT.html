@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khu Vườn Tuổi Thơ – Nghị Luận Xã Hội THPT (GDPT 2018)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sky-top: #cfefff;
+      --sky-mid: #eaf7ff;
+      --meadow-1: #dff7e3;
+      --meadow-2: #b9ebd0;
+      --ink: #1e2d3d;
+      --muted: #5b6e82;
+      --teal: #0d9488;
+      --amber: #f59e0b;
+      --sakura: #f472b6;
+      --dora: #009fe3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #bce7ff 0%, #e7f6ff 38%, #e4f8ea 72%, #c9f0d7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Be Vietnam Pro', sans-serif;
+    }
+
+    /* Animated garden background */
+    .garden-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      filter: drop-shadow(0 6px 12px rgba(255,255,255,0.6));
+      animation: drift linear infinite;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+    }
+
+    @keyframes drift {
+      0% { transform: translateX(-18vw); }
+      100% { transform: translateX(118vw); }
+    }
+
+    .firefly {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #fef08a;
+      box-shadow: 0 0 12px #fde047, 0 0 22px #facc15;
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: translateY(0px) scale(0.8); }
+      50% { opacity: 1; transform: translateY(-14px) scale(1.25); }
+    }
+
+    .float-slow {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 12px 30px rgba(14, 116, 144, 0.08), 0 2px 0 rgba(255,255,255,0.9) inset;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #009fe3 0%, #0d9488 100%);
+      color: white;
+      box-shadow: 0 8px 18px rgba(0, 159, 227, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .kw-fixed {
+      background: #ccfbf1;
+      color: #0f766e;
+      border-bottom: 2px solid #14b8a6;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .kw-flex {
+      background: #fef3c7;
+      color: #b45309;
+      border-bottom: 2px dashed #f59e0b;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .mask-blur {
+      filter: blur(6px);
+      user-select: none;
+      background: #e2e8f0 !important;
+      color: transparent !important;
+      border-bottom-color: #94a3b8 !important;
+      transition: all 0.25s ease;
+    }
+
+    .mask-blur:hover, .mask-blur.revealed {
+      filter: none;
+      user-select: auto;
+    }
+
+    /* 3D Flashcard */
+    .flashcard-scene {
+      perspective: 1100px;
+    }
+    .flashcard-inner {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Toast notification */
+    .toast-enter {
+      animation: toastIn 0.3s ease forwards;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body class="relative selection:bg-sky-200 selection:text-sky-900">
+  <!-- Khu vườn tuổi thơ animated layers -->
+  <div class="garden-bg" aria-hidden="true">
+    <div class="cloud" style="top: 6%; width: 150px; height: 42px; animation-duration: 58s; animation-delay: -8s;"></div>
+    <div class="cloud" style="top: 15%; width: 110px; height: 32px; animation-duration: 74s; animation-delay: -32s;"></div>
+    <div class="cloud" style="top: 24%; width: 180px; height: 48px; animation-duration: 66s; animation-delay: -48s;"></div>
+    <div class="firefly" style="top: 35%; left: 12%; animation-duration: 3.8s;"></div>
+    <div class="firefly" style="top: 52%; left: 78%; animation-duration: 4.6s; animation-delay: 1.2s;"></div>
+    <div class="firefly" style="top: 68%; left: 26%; animation-duration: 5.1s; animation-delay: 2.1s;"></div>
+    <div class="firefly" style="top: 79%; left: 88%; animation-duration: 3.4s; animation-delay: 0.7s;"></div>
+    <div class="firefly" style="top: 44%; left: 54%; animation-duration: 4.2s; animation-delay: 1.9s;"></div>
+  </div>
+
+  <!-- Main Container -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <!-- Top Header -->
+    <header class="glass-card rounded-3xl p-4 sm:p-6 mb-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <!-- Doraemon SVG -->
+          <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 float-slow" title="Doraemon dẫn đường">
+            <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+              <!-- Bamboo copter -->
+              <rect x="57" y="4" width="6" height="14" rx="3" fill="#f59e0b"/>
+              <ellipse cx="60" cy="5" rx="22" ry="4" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+              <!-- Head -->
+              <circle cx="60" cy="64" r="44" fill="#009fe3" stroke="#0c4a6e" stroke-width="3"/>
+              <!-- Face -->
+              <ellipse cx="60" cy="72" rx="35" ry="32" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5"/>
+              <!-- Eyes -->
+              <ellipse cx="48" cy="44" rx="10" ry="12" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5"/>
+              <ellipse cx="72" cy="44" rx="10" ry="12" fill="#ffffff" stroke="#0c4a6e" stroke-width="2.5"/>
+              <circle cx="51" cy="46" r="4" fill="#0f172a"/>
+              <circle cx="69" cy="46" r="4" fill="#0f172a"/>
+              <circle cx="52.5" cy="44.2" r="1.5" fill="#ffffff"/>
+              <circle cx="70.5" cy="44.2" r="1.5" fill="#ffffff"/>
+              <!-- Nose -->
+              <circle cx="60" cy="58" r="6.5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+              <circle cx="58" cy="56" r="2" fill="#fecaca"/>
+              <!-- Whiskers -->
+              <path d="M26 58 L44 62 M24 68 L44 68 M28 79 L44 74" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <path d="M94 58 L76 62 M96 68 L76 68 M92 79 L76 74" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+              <!-- Smile -->
+              <path d="M60 64 L60 88 M38 78 Q60 99 82 78" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Collar & Bell -->
+              <rect x="30" y="99" width="60" height="10" rx="5" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+              <circle cx="60" cy="110" r="8" fill="#facc15" stroke="#a16207" stroke-width="2"/>
+              <circle cx="60" cy="112" r="2.2" fill="#713f12"/>
+            </svg>
+          </div>
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold mb-1">
+              <span>GDPT 2018 • LỚP 12</span>
+              <span>•</span>
+              <span id="headerStars">⭐ 0 sao</span>
+            </div>
+            <h1 class="font-display text-xl sm:text-3xl font-bold text-slate-800 leading-tight">
+              Khu Vườn Tuổi Thơ – Nghị Luận Xã Hội THPT
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Học thuộc từng đoạn • Chấm ý trọng tâm 60–70% / 80–90% • 4 Mini Game cùng Doraemon & Nàng Tiên
+            </p>
+          </div>
+        </div>
+
+        <!-- Controls: Topic [X] + Sound + Reset -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <div class="flex items-center gap-1.5 bg-amber-50 border-2 border-amber-300 rounded-2xl px-3 py-1.5">
+            <span class="text-xs font-bold text-amber-800">Đề [X]:</span>
+            <select id="topicSelect" class="bg-transparent text-sm font-bold text-amber-950 focus:outline-none cursor-pointer">
+              <option value="Lòng trắc ẩn">Lòng trắc ẩn</option>
+              <option value="Sống xanh">Sống xanh</option>
+              <option value="Bản lĩnh tuổi trẻ">Bản lĩnh tuổi trẻ</option>
+              <option value="Tinh thần tự lập">Tinh thần tự lập</option>
+            </select>
+          </div>
+
+          <button id="soundToggle" class="px-3.5 py-2 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold shadow transition active:scale-95 cursor-pointer">
+            🔊 Âm thanh: Bật
+          </button>
+
+          <button id="resetProgressBtn" class="px-3 py-2 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-semibold transition active:scale-95 cursor-pointer">
+            ↺ Làm lại
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar with Fairy -->
+      <div class="mt-4 pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center gap-3">
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Flower Fairy SVG -->
+          <svg viewBox="0 0 64 64" class="w-9 h-9 shrink-0">
+            <ellipse cx="18" cy="30" rx="13" ry="8" transform="rotate(-25 18 30)" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+            <ellipse cx="46" cy="30" rx="13" ry="8" transform="rotate(25 46 30)" fill="#fbcfe8" stroke="#ec4899" stroke-width="1.5"/>
+            <circle cx="32" cy="24" r="9" fill="#fde68a" stroke="#d97706" stroke-width="1.5"/>
+            <path d="M23 34 L41 34 L46 54 L18 54 Z" fill="#f472b6" stroke="#be185d" stroke-width="1.5"/>
+            <path d="M51 22 L56 14" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+            <polygon points="56,9 58,13 62,13 59,16 60,20 56,17 52,20 53,16 50,13 54,13" fill="#fde047"/>
+          </svg>
+          <div class="text-xs sm:text-sm font-bold text-slate-700">
+            Thuộc bài toàn cẩm nang: <span id="overallPercent" class="text-teal-700">0%</span>
+          </div>
+        </div>
+        <div class="flex-1 h-4 bg-slate-200/90 rounded-full overflow-hidden p-0.5">
+          <div id="overallBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-teal-400 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <div id="badgeLabel" class="text-xs font-bold px-3 py-1 rounded-full bg-pink-100 text-pink-700 shrink-0">
+          🌱 Mầm non khu vườn
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 mb-5" role="tablist">
+      <button data-tab="map" class="tab-btn active px-4 py-2.5 rounded-2xl bg-white/85 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+        🗺️ 1. Bản Đồ Khu Vườn
+      </button>
+      <button data-tab="memorize" class="tab-btn px-4 py-2.5 rounded-2xl bg-white/85 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+        📖 2. Học Thuộc Từng Đoạn
+      </button>
+      <button data-tab="methods" class="tab-btn px-4 py-2.5 rounded-2xl bg-white/85 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+        🧠 3. Phương Pháp & Flashcard
+      </button>
+      <button data-tab="games" class="tab-btn px-4 py-2.5 rounded-2xl bg-white/85 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+        🎮 4. Khu Mini Game (4 Trò)
+      </button>
+      <button data-tab="builder" class="tab-btn px-4 py-2.5 rounded-2xl bg-white/85 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+        ✍️ 5. Xưởng Ghép Bài Nhanh
+      </button>
+    </nav>
+
+    <!-- TAB 1: MAP -->
+    <section id="tab-map" class="tab-panel space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">
+              Cơ chế "Nhớ Ý Trọng Tâm" Chuẩn 12
+            </h2>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-teal-100 text-teal-800">
+              GDPT 2018
+            </span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            Không cần học vẹt từng chữ vô hồn! Trong mỗi câu/đoạn nghị luận xã hội, hãy giữ chặt
+            <span class="kw-fixed">60–70% từ khóa bất biến</span> (danh ngôn, tác giả, điệp cấu trúc, phép tương phản, hình ảnh cốt lõi)
+            và linh hoạt đổi <span class="kw-flex">30–40% từ đồng nghĩa</span>. Với đoạn dài ~100 chữ, mục tiêu đạt chuẩn là
+            <strong>80–90% độ tương đồng</strong> so với khung cẩm nang.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3.5">
+              <div class="text-xs font-extrabold text-teal-700 uppercase">Xanh ngọc • Bất biến</div>
+              <div class="text-sm font-bold text-slate-800 mt-1">6–7/10 chữ trọng tâm</div>
+              <div class="text-xs text-slate-600 mt-1">Tên danh ngôn, luận điểm, điệp cấu trúc, phép đối.</div>
+            </div>
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5">
+              <div class="text-xs font-extrabold text-amber-700 uppercase">Vàng • Linh hoạt</div>
+              <div class="text-sm font-bold text-slate-800 mt-1">3–4/10 chữ đổi được</div>
+              <div class="text-xs text-slate-600 mt-1">Từ nối, tính từ đồng nghĩa vẫn giữ đúng sắc thái.</div>
+            </div>
+            <div class="rounded-2xl bg-pink-50 border border-pink-200 p-3.5">
+              <div class="text-xs font-extrabold text-pink-700 uppercase">Chuẩn đoạn 100 chữ</div>
+              <div class="text-sm font-bold text-slate-800 mt-1">Đạt 80–90% tương đồng</div>
+              <div class="text-xs text-slate-600 mt-1">Chấm tự động cả ý cốt lõi lẫn n-gram toàn đoạn.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between bg-gradient-to-br from-sky-50/90 to-pink-50/90">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-2xl">🧚‍♀️</span>
+              <h3 class="font-display text-lg font-bold text-slate-800">Mẹo của Nàng Tiên Hoa</h3>
+            </div>
+            <p id="fairyTipText" class="text-sm text-slate-700 leading-relaxed">
+              Hãy bắt đầu từ <strong>Chặng 1 (Mở bài)</strong>, bật chế độ <em>Che 30%</em> rồi tăng dần lên <em>60%</em> và <em>85%</em>. Sau đó sang Khu Mini Game để khóa chặt phản xạ!
+            </p>
+          </div>
+          <div class="mt-4 flex items-center justify-between pt-3 border-t border-slate-200/70">
+            <div>
+              <div class="text-xs text-slate-500">Huy chương đã mở</div>
+              <div id="medalCount" class="text-base font-extrabold text-amber-600">🏅 0 / 8 chặng</div>
+            </div>
+            <button onclick="switchTab('memorize')" class="px-4 py-2 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold shadow cursor-pointer">
+              Học ngay →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 Stages Grid -->
+      <div id="stagesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- TAB 2: MEMORIZE & SMART GRADING -->
+    <section id="tab-memorize" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">
+              Học Thuộc Từng Đoạn & Chấm Ý Trọng Tâm
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Chọn đoạn bên dưới • Chú giải: <span class="kw-fixed">Xanh ngọc = Bất biến</span> • <span class="kw-flex">Vàng = Linh hoạt</span>
+            </p>
+          </div>
+
+          <!-- Mask level buttons -->
+          <div class="flex flex-wrap gap-1.5">
+            <button data-mask="0" class="mask-btn px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-bold cursor-pointer">Đọc & Tô</button>
+            <button data-mask="30" class="mask-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Che 30%</button>
+            <button data-mask="60" class="mask-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Che 60%</button>
+            <button data-mask="85" class="mask-btn px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">Che 85%</button>
+          </div>
+        </div>
+
+        <!-- Stage selector pills -->
+        <div id="passagePills" class="flex gap-2 overflow-x-auto pb-2 mb-5"></div>
+
+        <!-- Active Passage Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-2xl bg-sky-50/80 border border-sky-200 p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span id="passageBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-sky-600 text-white"></span>
+                <span id="passageScoreTag" class="text-xs font-bold text-teal-700">Điểm cao nhất: 0%</span>
+              </div>
+              <h3 id="passageTitle" class="font-display text-lg font-bold text-slate-800 mb-2"></h3>
+              <div id="passageHighlighted" class="text-sm sm:text-base leading-relaxed text-slate-800"></div>
+            </div>
+
+            <!-- Typing & Grading Box -->
+            <div class="rounded-2xl bg-white border-2 border-slate-200 p-4 sm:p-5">
+              <div class="flex items-center justify-between mb-2">
+                <label for="userRecallInput" class="text-sm font-bold text-slate-800">
+                  ✍️ Tự gõ lại đoạn văn (không cần đúng từng chữ, giữ ý trọng tâm)
+                </label>
+                <button id="fillSampleHintBtn" class="text-xs font-bold text-sky-600 hover:underline cursor-pointer">
+                  Gợi ý 1 câu đầu
+                </button>
+              </div>
+              <textarea id="userRecallInput" rows="6" placeholder="Gõ lại đoạn văn theo cách hiểu của bạn..." class="w-full rounded-2xl border border-slate-300 p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-sky-400"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+                <div class="text-xs text-slate-500">
+                  Số từ bạn gõ: <span id="typedWordCount" class="font-bold text-slate-700">0</span>
+                </div>
+                <div class="flex gap-2">
+                  <button id="clearRecallBtn" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold cursor-pointer">
+                    Xóa
+                  </button>
+                  <button id="gradeRecallBtn" class="px-5 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:opacity-95 text-white text-xs sm:text-sm font-bold shadow cursor-pointer">
+                    ✨ Chấm ý trọng tâm
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grading Result Panel -->
+          <div class="lg:col-span-5 space-y-4">
+            <div id="gradeResultCard" class="rounded-2xl bg-gradient-to-br from-slate-50 to-emerald-50/70 border-2 border-emerald-200 p-4 sm:p-5 h-full flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="text-2xl">🤖</span>
+                  <h4 class="font-display text-lg font-bold text-slate-800">Bảng Chấm Thông Minh</h4>
+                </div>
+                <p id="gradeSummary" class="text-sm text-slate-600 mb-4">
+                  Hãy gõ lại đoạn ở bên trái và bấm <strong>Chấm ý trọng tâm</strong> để xem tỷ lệ khớp ý bất biến (60–70%) và độ tương đồng toàn đoạn (mục tiêu 80–90% với đoạn dài).
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                  <div class="rounded-2xl bg-white p-3 border border-teal-200">
+                    <div class="text-[11px] font-bold text-teal-700 uppercase">Ý trọng tâm</div>
+                    <div id="metricCore" class="text-2xl font-extrabold text-slate-800 mt-0.5">—%</div>
+                  </div>
+                  <div class="rounded-2xl bg-white p-3 border border-sky-200">
+                    <div class="text-[11px] font-bold text-sky-700 uppercase">Tương đồng đoạn</div>
+                    <div id="metricSim" class="text-2xl font-extrabold text-slate-800 mt-0.5">—%</div>
+                  </div>
+                </div>
+
+                <div class="space-y-3 text-xs sm:text-sm">
+                  <div>
+                    <div class="font-bold text-emerald-700 mb-1">✅ Ý bất biến đã bắt trúng:</div>
+                    <div id="matchedKeywords" class="flex flex-wrap gap-1.5 text-slate-600">Chưa chấm</div>
+                  </div>
+                  <div>
+                    <div class="font-bold text-rose-600 mb-1">⚠️ Ý trọng tâm còn thiếu:</div>
+                    <div id="missingKeywords" class="flex flex-wrap gap-1.5 text-slate-600">Chưa chấm</div>
+                  </div>
+                  <div>
+                    <div class="font-bold text-amber-700 mb-1">🔄 Chỗ đổi từ linh hoạt (chấp nhận):</div>
+                    <div id="flexibleNotes" class="text-slate-600">Chưa chấm</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+                <span id="standardVerdict">Chuẩn 80–90%: Chưa đánh giá</span>
+                <button id="nextPassageBtn" class="px-3 py-1.5 rounded-xl bg-sky-100 text-sky-800 font-bold hover:bg-sky-200 cursor-pointer">
+                  Đoạn tiếp →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: METHODS & FLASHCARDS -->
+    <section id="tab-methods" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-1">
+          Sơ Đồ Phương Pháp Từng Bước & Flashcard
+        </h2>
+        <p class="text-sm text-slate-600 mb-5">
+          Bấm vào thẻ để lật xem công thức danh ngôn, điệp cấu trúc, phép tương phản và mẹo nhớ nhanh.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Flashcard 3D -->
+          <div class="lg:col-span-5">
+            <div class="flashcard-scene">
+              <div id="flashcardInner" onclick="flipFlashcard()" class="flashcard-inner relative h-72 sm:h-80 cursor-pointer">
+                <div class="flashcard-face absolute inset-0 rounded-3xl bg-gradient-to-br from-sky-500 to-teal-600 text-white p-6 flex flex-col justify-between shadow-xl">
+                  <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider opacity-90">
+                    <span id="fcStepLabel">Bước 1 / 8</span>
+                    <span>Bấm để lật ↻</span>
+                  </div>
+                  <div class="text-center">
+                    <div id="fcEmoji" class="text-5xl mb-3">🌸</div>
+                    <h3 id="fcFrontTitle" class="font-display text-2xl font-bold"></h3>
+                    <p id="fcFrontSub" class="text-sm text-sky-100 mt-2"></p>
+                  </div>
+                  <div class="text-center text-xs text-sky-100">Nhiệm vụ trọng tâm & nghệ thuật</div>
+                </div>
+
+                <div class="flashcard-back absolute inset-0 rounded-3xl bg-white border-2 border-teal-300 p-6 flex flex-col justify-between shadow-xl">
+                  <div>
+                    <div class="text-xs font-extrabold text-teal-700 uppercase mb-2">Công thức cốt lõi</div>
+                    <p id="fcBackFormula" class="text-sm text-slate-800 font-semibold leading-relaxed mb-3"></p>
+                    <div class="text-xs font-extrabold text-amber-700 uppercase mb-1">Từ khóa bất biến</div>
+                    <p id="fcBackKeys" class="text-xs text-slate-600 leading-relaxed"></p>
+                  </div>
+                  <div class="text-xs text-slate-400 text-center">Bấm lại để quay về mặt trước</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between mt-4 gap-2">
+              <button onclick="prevFlashcard()" class="flex-1 py-2.5 rounded-2xl bg-white border border-slate-200 font-bold text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">
+                ← Thẻ trước
+              </button>
+              <button onclick="flipFlashcard()" class="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 font-bold text-sm text-amber-950 cursor-pointer">
+                Lật thẻ
+              </button>
+              <button onclick="nextFlashcard()" class="flex-1 py-2.5 rounded-2xl bg-white border border-slate-200 font-bold text-sm text-slate-700 hover:bg-slate-50 cursor-pointer">
+                Thẻ sau →
+              </button>
+            </div>
+          </div>
+
+          <!-- Mindmap Summary -->
+          <div class="lg:col-span-7 space-y-3" id="methodStepsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: MINI GAMES -->
+    <section id="tab-games" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-3xl p-4 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">
+              Khu Mini Game Khu Vườn Tuổi Thơ
+            </h2>
+            <p class="text-sm text-slate-600">Chơi đủ 4 trò để nhận sao thưởng & nhớ chắc phương pháp!</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-game="1" class="game-tab px-3.5 py-2 rounded-2xl bg-sky-600 text-white text-xs font-bold cursor-pointer">🎒 Túi Doraemon</button>
+            <button data-game="2" class="game-tab px-3.5 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">🪄 Phép Nàng Tiên</button>
+            <button data-game="3" class="game-tab px-3.5 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">🔍 Săn Từ Khóa</button>
+            <button data-game="4" class="game-tab px-3.5 py-2 rounded-2xl bg-white border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer">⏱️ Tốc Độ 60s</button>
+          </div>
+        </div>
+
+        <!-- Game 1 -->
+        <div id="game-1" class="game-panel rounded-2xl bg-sky-50/80 border border-sky-200 p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-lg font-bold text-slate-800">🎒 Game 1: Túi Thần Kỳ Doraemon – Ghép Đúng Chặng & Nhiệm Vụ</h3>
+            <span id="g1Score" class="text-xs font-extrabold px-3 py-1 rounded-full bg-sky-600 text-white">Điểm: 0/5</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Chọn một nhiệm vụ/công thức rồi bấm vào chặng tương ứng trong cẩm nang.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div id="g1Clues" class="space-y-2"></div>
+            <div id="g1Targets" class="space-y-2"></div>
+          </div>
+          <div id="g1Feedback" class="mt-4 text-sm font-bold text-teal-700"></div>
+        </div>
+
+        <!-- Game 2 -->
+        <div id="game-2" class="game-panel hidden rounded-2xl bg-pink-50/80 border border-pink-200 p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-lg font-bold text-slate-800">🪄 Game 2: Phép Màu Nàng Tiên – Lấp Ô Trống Trọng Tâm</h3>
+            <span id="g2Score" class="text-xs font-extrabold px-3 py-1 rounded-full bg-pink-600 text-white">Điểm: 0/4</span>
+          </div>
+          <div id="g2Container" class="space-y-4"></div>
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button onclick="checkGame2()" class="px-5 py-2.5 rounded-2xl bg-pink-600 hover:bg-pink-700 text-white text-sm font-bold cursor-pointer">Kiểm tra phép màu</button>
+            <button onclick="renderGame2()" class="px-4 py-2.5 rounded-2xl bg-white border border-pink-200 text-pink-700 text-sm font-bold cursor-pointer">Đề mới</button>
+          </div>
+          <div id="g2Feedback" class="mt-3 text-sm font-bold"></div>
+        </div>
+
+        <!-- Game 3 -->
+        <div id="game-3" class="game-panel hidden rounded-2xl bg-amber-50/80 border border-amber-200 p-4 sm:p-6">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-display text-lg font-bold text-slate-800">🔍 Game 3: Săn Từ Khóa Bất Biến vs Linh Hoạt</h3>
+            <span id="g3Score" class="text-xs font-extrabold px-3 py-1 rounded-full bg-amber-500 text-white">Điểm: 0</span>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Phân loại nhanh: đâu là cụm từ <strong>Bất biến (giữ nguyên)</strong> và đâu là cụm từ <strong>Linh hoạt (đổi đồng nghĩa)</strong>?</p>
+          <div class="rounded-2xl bg-white p-5 border border-amber-200 text-center">
+            <div class="text-xs uppercase font-bold text-slate-400 mb-1">Cụm từ cần phân loại</div>
+            <div id="g3Word" class="font-display text-xl sm:text-2xl font-bold text-slate-800 mb-5"></div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="answerGame3('fixed')" class="px-5 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm cursor-pointer">
+                🟢 Bất biến (Không đổi)
+              </button>
+              <button onclick="answerGame3('flex')" class="px-5 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-500 text-amber-950 font-bold text-sm cursor-pointer">
+                🟡 Linh hoạt (Đổi được)
+              </button>
+            </div>
+            <div id="g3Feedback" class="mt-4 text-sm font-bold"></div>
+          </div>
+        </div>
+
+        <!-- Game 4 -->
+        <div id="game-4" class="game-panel hidden rounded-2xl bg-emerald-50/80 border border-emerald-200 p-4 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-display text-lg font-bold text-slate-800">⏱️ Game 4: Tốc Độ 60s – Sắp Xếp Dàn Ý 4 Tầng Nấc</h3>
+            <div class="flex items-center gap-2">
+              <span id="g4Timer" class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-600 text-white">60s</span>
+              <button onclick="startGame4()" class="px-3.5 py-1 rounded-full bg-slate-800 text-white text-xs font-bold cursor-pointer">Bắt đầu lại</button>
+            </div>
+          </div>
+          <p class="text-sm text-slate-600 mb-4">Bấm chọn các tầng theo đúng thứ tự từ <strong>Tầng 1 → Tầng 4</strong> (Luận điểm 2).</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <div class="text-xs font-bold text-slate-500 uppercase mb-2">Thẻ bị xáo trộn</div>
+              <div id="g4Pool" class="space-y-2"></div>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-emerald-700 uppercase mb-2">Thứ tự của bạn</div>
+              <div id="g4Picked" class="space-y-2 min-h-[180px] rounded-2xl bg-white/80 border-2 border-dashed border-emerald-300 p-3"></div>
+            </div>
+          </div>
+          <div id="g4Feedback" class="mt-3 text-sm font-bold"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BUILDER -->
+    <section id="tab-builder" class="tab-panel hidden space-y-5">
+      <div class="glass-card rounded-3xl p-5 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-800">
+              Xưởng Ghép Bài Nhanh Theo Khung GDPT 2018
+            </h2>
+            <p class="text-sm text-slate-600">Tự động lắp đề [X] và biểu hiện thực tế vào toàn bộ cẩm nang.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="copyBuiltEssay()" class="px-4 py-2 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              📋 Sao chép bài
+            </button>
+            <button onclick="downloadEssay('txt')" class="px-4 py-2 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              ⬇️ Tải .TXT
+            </button>
+            <button onclick="downloadEssay('md')" class="px-4 py-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+              ⬇️ Tải .MD
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+          <input id="bFamily" type="text" placeholder="Biểu hiện trong gia đình..." class="rounded-2xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+          <input id="bSchool" type="text" placeholder="Biểu hiện ở trường/tập thể..." class="rounded-2xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+          <input id="bSocial" type="text" placeholder="Biểu hiện ngoài xã hội/mạng..." class="rounded-2xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white" />
+        </div>
+
+        <textarea id="builtEssayOutput" rows="18" readonly class="w-full rounded-2xl border border-slate-300 bg-white/95 p-4 text-sm leading-relaxed text-slate-800"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastBox" class="fixed bottom-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <script>
+    // ==================== DATA ====================
+    const TOPIC_PRESETS = {
+      "Lòng trắc ẩn": {
+        family: "lắng nghe và sẻ chia với ông bà, cha mẹ",
+        school: "đỡ đần bạn bè gặp khó khăn trong học tập",
+        social: "ủng hộ đồng bào vùng lũ và lan tỏa lời tử tế trên mạng",
+        contrast: "sự vô cảm, thờ ơ",
+        actions: "lắng nghe trọn vẹn người thân; giúp đỡ một người bạn; nói lời tử tế thay vì phán xét"
+      },
+      "Sống xanh": {
+        family: "phân loại rác tại nguồn và tiết kiệm điện nước",
+        school: "hạn chế nhựa dùng một lần và trồng cây xanh",
+        social: "tham gia dọn sạch bờ biển, rừng cây và tiêu dùng bền vững",
+        contrast: "lối sống xả rác, phô trương hình thức",
+        actions: "mang bình nước cá nhân; tắt thiết bị khi không dùng; tham gia ngày hội xanh"
+      },
+      "Bản lĩnh tuổi trẻ": {
+        family: "dám nhận lỗi và tự giải quyết mâu thuẫn nhỏ",
+        school: "không nản lòng trước điểm số hay áp lực thi cử",
+        social: "dám dấn thân, đổi mới sáng tạo và bảo vệ lẽ phải",
+        contrast: "thái độ hèn nhát, buông xuôi",
+        actions: "đặt mục tiêu rõ ràng; rèn kỹ năng tự học; giữ vững chính kiến"
+      },
+      "Tinh thần tự lập": {
+        family: "tự sắp xếp thời gian biểu và phụ giúp việc nhà",
+        school: "chủ động tìm tòi kiến thức thay vì ỷ lại",
+        social: "tự quản lý tài chính cá nhân và chịu trách nhiệm với lựa chọn",
+        contrast: "thói ỷ lại, dựa dẫm",
+        actions: "tự lập kế hoạch tuần; tự giải quyết vấn đề trước khi nhờ cậy; rèn tính kỷ luật"
+      }
+    };
+
+    const PASSAGES = [
+      {
+        id: "intro",
+        stage: "Chặng 1",
+        title: "Mở bài mẫu (Danh ngôn + Ẩn dụ + Điệp cấu trúc)",
+        badge: "Mở bài",
+        text: "Đại văn hào Nga Lev Tolstoy từng chiêm nghiệm: Cuộc sống là một dòng sông không ngừng chảy, và mỗi con người là một người chèo thuyền phải tự tìm lấy bến bờ ý nghĩa cho riêng mình. Giữa dòng chảy hối hả và muôn vàn biến động của thời đại hôm nay, con người không bao giờ là một hòn đảo cô độc mà luôn gắn kết máu thịt với gia đình, cộng đồng và nhịp thở nhân sinh. Nếu ví cuộc đời là một bản giao hưởng rộng lớn, thì [X] chính là nốt nhạc ngân vang, làm nên chiều sâu nhân văn. Chính vì vậy, suy ngẫm về [X] là hành trình tự vấn để sống sâu sắc hơn.",
+        fixed: ["Lev Tolstoy", "dòng sông", "hòn đảo cô độc", "bản giao hưởng", "[X]", "chiều sâu nhân văn", "tự vấn"],
+        flex: ["chiêm nghiệm", "hối hả", "muôn vàn biến động", "ngân vang", "sâu sắc hơn"],
+        tip: "Mở bài: Danh ngôn Lev Tolstoy + ẩn dụ dòng sông/bản giao hưởng + nêu [X]."
+      },
+      {
+        id: "ld1",
+        stage: "Chặng 2",
+        title: "LĐ1: Câu dẫn Giải thích & Điệp cấu trúc 'Đó là...'",
+        badge: "LĐ1 • Giải thích",
+        text: "Triết gia cổ đại Socrates từng nhắc nhở: Hiểu đúng bản chất của sự vật chính là khởi đầu của mọi sự khôn ngoan. Để nhận thức trọn vẹn giá trị của [X], ta cần nhìn thấu cội rễ khái niệm và biểu hiện sinh động. Trong cuộc sống hằng ngày, giá trị ấy hiện hữu qua những cử chỉ bình dị: đó là biểu hiện trong gia đình; đó là biểu hiện ở nhà trường; đó là biểu hiện ngoài xã hội và trên không gian mạng.",
+        fixed: ["Socrates", "bản chất của sự vật", "cội rễ khái niệm", "đó là", "gia đình", "nhà trường", "không gian mạng"],
+        flex: ["nhắc nhở", "nhận thức trọn vẹn", "cử chỉ bình dị", "hiện hữu"],
+        tip: "LĐ1: Socrates + cắt nghĩa bản chất + điệp cấu trúc 'Đó là...' từ gần đến xa."
+      },
+      {
+        id: "ld2_12",
+        stage: "Chặng 3",
+        title: "LĐ2 (Tầng 1 & Tầng 2): Nội tâm & Gắn kết nhân ái",
+        badge: "LĐ2 • Tầng 1–2",
+        text: "M. Gorky khẳng định: Nơi lạnh nhất không phải là Bắc Cực, mà là nơi thiếu vắng tình thương. [X] là dòng suối ngầm tưới tắm tâm hồn, đánh thức hạt mầm thiện lương và tôi luyện bản lĩnh như ngọn hải đăng. Đồng thời, [X] là nhịp cầu nối liền thấu cảm, xóa nhòa bức tường nghi kị và vô tâm. Nếu sự thiếu vắng khiến tâm hồn khô cằn, thì [X] lại gạn đục khơi trong, biến gặp gỡ thành tri âm.",
+        fixed: ["M. Gorky", "Bắc Cực", "dòng suối ngầm", "ngọn hải đăng", "nhịp cầu", "thiếu vắng", "gạn đục khơi trong"],
+        flex: ["khẳng định", "tưới tắm", "đánh thức", "xóa nhòa", "khô cằn"],
+        tip: "Tầng 1 (nội tâm, hải đăng) + Tầng 2 (nhịp cầu, tương phản khô cằn/gạn đục khơi trong)."
+      },
+      {
+        id: "ld2_34",
+        stage: "Chặng 4",
+        title: "LĐ2 (Tầng 3 & Tầng 4): Cộng đồng & Giá trị vượt thời gian",
+        badge: "LĐ2 • Tầng 3–4",
+        text: "Ở tầm vóc cộng đồng, [X] góp phần thanh lọc mảng tối, tạo sức mạnh nội sinh xây dựng xã hội kỷ cương, nhân văn. Một xã hội thiếu [X] giống như tòa lâu đài xây trên cát. Dẫu nhịp sống hiện đại cuốn con người vào công nghệ số, [X] vẫn giữ giá trị vĩnh cửu như chiếc la bàn tin cậy, bảo toàn phần người cao quý nhất.",
+        fixed: ["sức mạnh nội sinh", "kỷ cương, nhân văn", "tòa lâu đài xây trên cát", "công nghệ số", "chiếc la bàn", "phần người"],
+        flex: ["thanh lọc", "mảng tối", "cuốn con người", "vĩnh cửu", "tin cậy"],
+        tip: "Tầng 3 (lâu đài trên cát, sức mạnh nội sinh) + Tầng 4 (chiếc la bàn trước thời đại số)."
+      },
+      {
+        id: "ld3",
+        stage: "Chặng 5",
+        title: "LĐ3: Câu dẫn & Phương pháp Chứng minh",
+        badge: "LĐ3 • Dẫn chứng",
+        text: "Cuộc sống quanh ta và trang sử nhân loại chưa bao giờ thiếu vắng những minh chứng sống động, nơi sức mạnh của [X] được thắp sáng từ chính những con người bình dị mà cao quý. Cần chọn 1–2 dẫn chứng xác thực trong lịch sử hoặc đời sống đương đại, sau đó phân tích ngắn gọn vì sao dẫn chứng ấy khẳng định giá trị của vấn đề.",
+        fixed: ["minh chứng sống động", "bình dị mà cao quý", "xác thực", "lịch sử", "đương đại", "khẳng định giá trị"],
+        flex: ["thiếu vắng", "thắp sáng", "phân tích ngắn gọn"],
+        tip: "LĐ3: 1–2 dẫn chứng thật + phân tích trọng tâm (không kể lan man)."
+      },
+      {
+        id: "ld4",
+        stage: "Chặng 6",
+        title: "LĐ4: Phê phán trái chiều & Bàn luận mở rộng",
+        badge: "LĐ4 • Phê phán",
+        text: "Ánh sáng chỉ thực sự rực rỡ khi đặt cạnh bóng tối. Nếu [X] nâng đỡ con người vươn tới tầm cao nhân cách, thì biểu hiện trái chiều lại như thứ cỏ dại âm thầm bào mòn tâm hồn, làm rạn nứt niềm tin. Cần nhìn nhận biện chứng, tránh cực đoan hoặc phô trương hình thức.",
+        fixed: ["Ánh sáng", "bóng tối", "tầm cao nhân cách", "cỏ dại", "bào mòn tâm hồn", "biện chứng", "hình thức"],
+        flex: ["rực rỡ", "nâng đỡ", "rạn nứt", "cực đoan"],
+        tip: "LĐ4: Phép tương phản 'Nếu... thì...' + cỏ dại + mở rộng biện chứng."
+      },
+      {
+        id: "ld5",
+        stage: "Chặng 7",
+        title: "LĐ5: Bài học nhận thức & Điệp cấu trúc hành động",
+        badge: "LĐ5 • Bài học",
+        text: "Nhà văn Lỗ Tấn từng nói: Trên mặt đất vốn làm gì có đường, người ta đi mãi thì thành đường thôi. Mọi giá trị sống chỉ nảy mầm khi chuyển hóa thành hành động cụ thể. Mỗi người hãy bắt đầu từ những việc làm nhỏ bé mỗi ngày và lan tỏa năng lượng tích cực đến thế giới xung quanh.",
+        fixed: ["Lỗ Tấn", "thành đường thôi", "chuyển hóa", "hành động cụ thể", "hãy bắt đầu từ", "lan tỏa"],
+        flex: ["nảy mầm", "nhỏ bé mỗi ngày", "năng lượng tích cực"],
+        tip: "LĐ5: Danh ngôn Lỗ Tấn + nhận thức + điệp cấu trúc 'Hãy bắt đầu từ...'."
+      },
+      {
+        id: "outro",
+        stage: "Chặng 8",
+        title: "Kết bài mẫu (Danh ngôn + Hình ảnh + Điệp cấu trúc)",
+        badge: "Kết bài",
+        text: "Nhà thơ Tố Hữu từng nhắn nhủ: Sống là cho đâu chỉ nhận riêng mình, và mỗi cuộc đời chỉ thực sự tỏa hương khi sống trọn vẹn với giá trị nhân văn. Dẫu thời gian có trôi qua và thế giới đổi thay, tinh thần [X] vẫn là chiếc la bàn tin cậy, khơi dậy khát vọng cống hiến và kiến tạo cuộc đời đáng sống.",
+        fixed: ["Tố Hữu", "Sống là cho", "tỏa hương", "giá trị nhân văn", "chiếc la bàn", "cống hiến", "đáng sống"],
+        flex: ["nhắn nhủ", "trọn vẹn", "đổi thay", "khơi dậy"],
+        tip: "Kết bài: Tố Hữu + khẳng định lại [X] + chiếc la bàn & khát vọng cống hiến."
+      }
+    ];
+
+    const FLASHCARDS = [
+      { emoji: "🌸", front: "Mở bài", sub: "Danh ngôn + Ẩn dụ + Nêu [X]", formula: "Lev Tolstoy → dòng sông/bản giao hưởng → định hướng thái độ tích cực.", keys: "Lev Tolstoy, hòn đảo cô độc, bản giao hưởng, [X], tự vấn." },
+      { emoji: "🌱", front: "LĐ1: Giải thích", sub: "Bản chất + Điệp 'Đó là...'", formula: "Socrates → cắt nghĩa từ khóa → liệt kê biểu hiện từ gần đến xa.", keys: "Socrates, bản chất, cội rễ khái niệm, đó là (gia đình/trường/mạng)." },
+      { emoji: "🌊", front: "LĐ2: Tầng 1 & 2", sub: "Nội tâm & Gắn kết", formula: "M. Gorky → Tầng 1 (hải đăng cá nhân) → Tầng 2 (nhịp cầu cộng đồng).", keys: "M. Gorky, Bắc Cực, dòng suối ngầm, ngọn hải đăng, gạn đục khơi trong." },
+      { emoji: "🏛️", front: "LĐ2: Tầng 3 & 4", sub: "Xã hội & Thời đại số", formula: "Tầng 3 (sức mạnh nội sinh, tránh lâu đài cát) → Tầng 4 (la bàn thời đại).", keys: "Sức mạnh nội sinh, tòa lâu đài xây trên cát, công nghệ số, chiếc la bàn." },
+      { emoji: "📌", front: "LĐ3: Dẫn chứng", sub: "1–2 dẫn chứng xác thực", formula: "Câu dẫn bình dị mà cao quý → dẫn chứng thật → phân tích ngắn gọn.", keys: "Minh chứng sống động, xác thực, lịch sử/đương đại, khẳng định giá trị." },
+      { emoji: "🌿", front: "LĐ4: Phê phán", sub: "Tương phản 'Nếu... thì...'", formula: "Ánh sáng & bóng tối → đối lập [X] với cỏ dại bào mòn → biện chứng.", keys: "Ánh sáng/bóng tối, cỏ dại, bào mòn tâm hồn, biện chứng, hình thức." },
+      { emoji: "🛤️", front: "LĐ5: Bài học", sub: "Nhận thức & Hành động", formula: "Lỗ Tấn → chuyển hóa nhận thức → 'Hãy bắt đầu từ...' hằng ngày.", keys: "Lỗ Tấn, thành đường thôi, chuyển hóa, hãy bắt đầu từ, lan tỏa." },
+      { emoji: "✨", front: "Kết bài", sub: "Tố Hữu + Khát vọng", formula: "Sống là cho → khẳng định lại [X] → chiếc la bàn & cống hiến.", keys: "Tố Hữu, Sống là cho, tỏa hương, chiếc la bàn, cống hiến, đáng sống." }
+    ];
+
+    // ==================== STATE & AUDIO ====================
+    const STORAGE_KEY = "vuon_tuoi_tho_nlxh_v1";
+    let state = {
+      topic: "Lòng trắc ẩn",
+      sound: true,
+      scores: {},       // passageId -> best score (0..100)
+      stars: 0,
+      game1Done: false,
+      game2Done: false,
+      game3Score: 0,
+      game4Best: 0
+    };
+
+    let currentPassageIdx = 0;
+    let currentMask = 0;
+    let currentFlashIdx = 0;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) state = { ...state, ...JSON.parse(saved) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Web Audio API sound effects
+    let audioCtx = null;
+    function playTone(type = "click") {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === "click") {
+          osc.frequency.setValueAtTime(580, now);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (type === "ting") {
+          osc.frequency.setValueAtTime(784, now);
+          osc.frequency.setValueAtTime(1046, now + 0.09);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.29);
+        } else if (type === "fanfare") {
+          [523, 659, 784, 1046].forEach((freq, i) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.connect(g); g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + i * 0.09);
+            g.gain.setValueAtTime(0.08, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.09 + 0.22);
+            o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.23);
+          });
+        } else if (type === "wrong") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.setValueAtTime(195, now + 0.1);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        }
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const el = document.createElement("div");
+      el.className = "toast-enter px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg";
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tabName) {
+      playTone("click");
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
+      });
+      if (tabName === "builder") buildEssay();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    // ==================== OVERALL PROGRESS ====================
+    function updateHeaderProgress() {
+      const total = PASSAGES.length;
+      let sum = 0;
+      let medals = 0;
+      PASSAGES.forEach(p => {
+        const s = state.scores[p.id] || 0;
+        sum += s;
+        if (s >= 75) medals++;
+      });
+      const pct = Math.round(sum / total);
+      document.getElementById("overallPercent").textContent = `${pct}%`;
+      document.getElementById("overallBar").style.width = `${pct}%`;
+      document.getElementById("medalCount").textContent = `🏅 ${medals} / ${total} chặng`;
+      document.getElementById("headerStars").textContent = `⭐ ${state.stars} sao`;
+
+      let badge = "🌱 Mầm non khu vườn";
+      if (pct >= 85) badge = "👑 Tiên tử Văn học";
+      else if (pct >= 60) badge = "🦋 Bướm vàng chăm chỉ";
+      else if (pct >= 30) badge = "🌸 Hoa anh đào hé nở";
+      document.getElementById("badgeLabel").textContent = badge;
+    }
+
+    // ==================== MAP RENDER ====================
+    function renderMap() {
+      const grid = document.getElementById("stagesGrid");
+      grid.innerHTML = "";
+      PASSAGES.forEach((p, idx) => {
+        const score = state.scores[p.id] || 0;
+        const done = score >= 75;
+        const card = document.createElement("div");
+        card.className = `glass-card rounded-3xl p-4 flex flex-col justify-between transition hover:-translate-y-1 cursor-pointer ${done ? "border-emerald-300" : ""}`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${done ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-sky-800"}">${p.stage}</span>
+              <span class="text-xs font-bold text-slate-600">${score}%</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-slate-800 leading-snug mb-1">${p.title}</h3>
+            <p class="text-xs text-slate-500">${p.tip}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-200/70 flex items-center justify-between">
+            <span class="text-xs font-bold ${done ? "text-emerald-600" : "text-slate-400"}">${done ? "✓ Đã thuộc ý" : "Chưa đạt chuẩn"}</span>
+            <button class="text-xs font-extrabold text-sky-600 hover:underline">Luyện →</button>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          currentPassageIdx = idx;
+          switchTab("memorize");
+          renderPassageWorkspace();
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // ==================== MEMORIZE & SMART GRADING ====================
+    function normalizeVi(str) {
+      return str
+        .toLowerCase()
+        .replace(/\[x\]/gi, state.topic.toLowerCase())
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/[^a-z0-9\s]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function tokenize(str) {
+      const n = normalizeVi(str);
+      return n ? n.split(" ") : [];
+    }
+
+    function jaccardNgram(a, b, n = 2) {
+      const tokA = tokenize(a);
+      const tokB = tokenize(b);
+      if (!tokA.length || !tokB.length) return 0;
+      const makeGrams = (arr) => {
+        if (arr.length < n) return new Set(arr);
+        const set = new Set();
+        for (let i = 0; i <= arr.length - n; i++) set.add(arr.slice(i, i + n).join(" "));
+        return set;
+      };
+      const gA = makeGrams(tokA);
+      const gB = makeGrams(tokB);
+      let inter = 0;
+      gA.forEach(x => { if (gB.has(x)) inter++; });
+      const union = new Set([...gA, ...gB]).size || 1;
+      return inter / union;
+    }
+
+    function highlightPassageHTML(passage, maskPct) {
+      let html = passage.text.replaceAll("[X]", `<strong>${state.topic}</strong>`);
+      // Highlight fixed keywords
+      passage.fixed.forEach(kw => {
+        const displayKw = kw === "[X]" ? `<strong>${state.topic}</strong>` : kw;
+        const safe = kw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`(${safe})`, "gi");
+        html = html.replace(re, (m) => {
+          const masked = maskPct >= 60 ? "mask-blur" : "";
+          return `<span class="kw-fixed ${masked}" title="Từ khóa bất biến">${m === "[X]" ? state.topic : m}</span>`;
+        });
+      });
+      // Highlight flexible words
+      passage.flex.forEach(fw => {
+        const safe = fw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(`\\b(${safe})\\b`, "gi");
+        html = html.replace(re, (m) => {
+          const masked = maskPct >= 30 ? "mask-blur" : "";
+          return `<span class="kw-flex ${masked}" title="Có thể đổi từ đồng nghĩa">${m}</span>`;
+        });
+      });
+      if (maskPct >= 85) {
+        const words = html.split(" ");
+        html = words.map((w, i) => (i % 4 !== 0 && !w.includes("kw-fixed") ? `<span class="mask-blur">${w}</span>` : w)).join(" ");
+      }
+      return html;
+    }
+
+    function renderPassagePills() {
+      const wrap = document.getElementById("passagePills");
+      wrap.innerHTML = "";
+      PASSAGES.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        const active = idx === currentPassageIdx;
+        btn.className = `px-3.5 py-2 rounded-2xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${active ? "bg-sky-600 text-white shadow" : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"}`;
+        btn.textContent = `${p.stage}: ${p.badge}`;
+        btn.onclick = () => {
+          playTone("click");
+          currentPassageIdx = idx;
+          renderPassagePills();
+          renderPassageWorkspace();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderPassageWorkspace() {
+      const p = PASSAGES[currentPassageIdx];
+      document.getElementById("passageBadge").textContent = `${p.stage} • ${p.badge}`;
+      document.getElementById("passageTitle").textContent = p.title;
+      document.getElementById("passageScoreTag").textContent = `Điểm cao nhất: ${state.scores[p.id] || 0}%`;
+      document.getElementById("passageHighlighted").innerHTML = highlightPassageHTML(p, currentMask);
+      document.getElementById("userRecallInput").value = "";
+      document.getElementById("typedWordCount").textContent = "0";
+    }
+
+    document.querySelectorAll(".mask-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playTone("click");
+        currentMask = Number(btn.dataset.mask);
+        document.querySelectorAll(".mask-btn").forEach(b => {
+          const isAct = Number(b.dataset.mask) === currentMask;
+          b.className = `mask-btn px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${isAct ? "bg-teal-600 text-white" : "bg-white border border-slate-200 text-slate-700"}`;
+        });
+        renderPassageWorkspace();
+      });
+    });
+
+    document.getElementById("userRecallInput").addEventListener("input", (e) => {
+      const words = e.target.value.trim().split(/\s+/).filter(Boolean);
+      document.getElementById("typedWordCount").textContent = words.length;
+    });
+
+    document.getElementById("fillSampleHintBtn").addEventListener("click", () => {
+      const p = PASSAGES[currentPassageIdx];
+      const firstSentence = p.text.split(".")[0].replaceAll("[X]", state.topic) + ". ";
+      const input = document.getElementById("userRecallInput");
+      if (!input.value.trim()) input.value = firstSentence;
+      input.dispatchEvent(new Event("input"));
+      playTone("click");
+    });
+
+    document.getElementById("clearRecallBtn").addEventListener("click", () => {
+      document.getElementById("userRecallInput").value = "";
+      document.getElementById("typedWordCount").textContent = "0";
+    });
+
+    document.getElementById("gradeRecallBtn").addEventListener("click", () => {
+      const p = PASSAGES[currentPassageIdx];
+      const userText = document.getElementById("userRecallInput").value.trim();
+      if (userText.length < 10) {
+        showToast("Hãy gõ thêm một chút để hệ thống chấm ý nhé!");
+        return;
+      }
+
+      const normUser = normalizeVi(userText);
+      const targetText = p.text.replaceAll("[X]", state.topic);
+
+      const matched = [];
+      const missing = [];
+      p.fixed.forEach(kw => {
+        const label = kw === "[X]" ? state.topic : kw;
+        const normKw = normalizeVi(label);
+        if (normUser.includes(normKw)) matched.push(label);
+        else missing.push(label);
+      });
+
+      const corePct = Math.round((matched.length / Math.max(1, p.fixed.length)) * 100);
+      const bigram = jaccardNgram(userText, targetText, 2);
+      const unigram = jaccardNgram(userText, targetText, 1);
+      const simPct = Math.min(100, Math.round((bigram * 0.65 + unigram * 0.35) * 145));
+
+      const flexUsed = p.flex.filter(fw => !normUser.includes(normalizeVi(fw)) && corePct >= 50);
+
+      document.getElementById("metricCore").textContent = `${corePct}%`;
+      document.getElementById("metricSim").textContent = `${simPct}%`;
+
+      document.getElementById("matchedKeywords").innerHTML = matched.length
+        ? matched.map(m => `<span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 font-semibold">${m}</span>`).join("")
+        : `<span class="text-slate-400">Chưa bắt được từ khóa nào</span>`;
+
+      document.getElementById("missingKeywords").innerHTML = missing.length
+        ? missing.map(m => `<span class="px-2 py-0.5 rounded-lg bg-rose-100 text-rose-700 font-semibold">${m}</span>`).join("")
+        : `<span class="text-emerald-700 font-bold">Tuyệt vời! Đủ toàn bộ ý bất biến!</span>`;
+
+      document.getElementById("flexibleNotes").textContent = flexUsed.length
+        ? `Bạn đã đổi linh hoạt một số từ quanh vùng: ${flexUsed.join(", ")} — vẫn hợp lệ nếu giữ đúng sắc thái.`
+        : "Giữ nhịp điệu tự nhiên và linh hoạt thay từ đồng nghĩa ở phần vàng nhé.";
+
+      const combined = Math.round(corePct * 0.6 + simPct * 0.4);
+      const prevBest = state.scores[p.id] || 0;
+      if (combined > prevBest) {
+        state.scores[p.id] = combined;
+        if (combined >= 75) state.stars += 2;
+        else state.stars += 1;
+        saveState();
+        updateHeaderProgress();
+        renderMap();
+        renderPassageWorkspace();
+      }
+
+      const verdictEl = document.getElementById("standardVerdict");
+      const summaryEl = document.getElementById("gradeSummary");
+      if (simPct >= 80 && corePct >= 65) {
+        playTone("fanfare");
+        verdictEl.textContent = "🌟 Đạt chuẩn 80–90% & Ý trọng tâm!";
+        summaryEl.innerHTML = `<span class="text-emerald-700 font-bold">Xuất sắc!</span> Bạn đã nắm chắc khung ý trọng tâm và đạt độ tương đồng rất cao.`;
+      } else if (corePct >= 60) {
+        playTone("ting");
+        verdictEl.textContent = "👍 Đạt ý trọng tâm (60–70%)";
+        summaryEl.innerHTML = `Ý cốt lõi khá ổn! Bổ sung thêm các cụm từ còn thiếu để tiến gần mức <strong>80–90%</strong>.`;
+      } else {
+        playTone("wrong");
+        verdictEl.textContent = "💪 Cần luyện thêm ý bất biến";
+        summaryEl.innerHTML = `Hãy nhìn lại các thẻ <span class="kw-fixed">Xanh ngọc</span> ở bên trái rồi thử lại nhé!`;
+      }
+    });
+
+    document.getElementById("nextPassageBtn").addEventListener("click", () => {
+      currentPassageIdx = (currentPassageIdx + 1) % PASSAGES.length;
+      renderPassagePills();
+      renderPassageWorkspace();
+      playTone("click");
+    });
+
+    // ==================== FLASHCARDS ====================
+    function renderFlashcard() {
+      const fc = FLASHCARDS[currentFlashIdx];
+      document.getElementById("fcStepLabel").textContent = `Bước ${currentFlashIdx + 1} / ${FLASHCARDS.length}`;
+      document.getElementById("fcEmoji").textContent = fc.emoji;
+      document.getElementById("fcFrontTitle").textContent = fc.front;
+      document.getElementById("fcFrontSub").textContent = fc.sub;
+      document.getElementById("fcBackFormula").textContent = fc.formula;
+      document.getElementById("fcBackKeys").textContent = fc.keys;
+      document.getElementById("flashcardInner").classList.remove("flipped");
+    }
+
+    function flipFlashcard() {
+      playTone("click");
+      document.getElementById("flashcardInner").classList.toggle("flipped");
+    }
+
+    function nextFlashcard() {
+      currentFlashIdx = (currentFlashIdx + 1) % FLASHCARDS.length;
+      renderFlashcard();
+      playTone("click");
+    }
+
+    function prevFlashcard() {
+      currentFlashIdx = (currentFlashIdx - 1 + FLASHCARDS.length) % FLASHCARDS.length;
+      renderFlashcard();
+      playTone("click");
+    }
+
+    function renderMethodSteps() {
+      const list = document.getElementById("methodStepsList");
+      list.innerHTML = FLASHCARDS.map((fc, i) => `
+        <div class="rounded-2xl bg-white/90 border border-slate-200 p-4 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-2xl bg-sky-100 flex items-center justify-center text-xl shrink-0">${fc.emoji}</div>
+          <div>
+            <div class="text-xs font-extrabold text-teal-700 uppercase">Bước ${i + 1} • ${fc.front}</div>
+            <div class="text-sm font-bold text-slate-800 mt-0.5">${fc.formula}</div>
+            <div class="text-xs text-slate-500 mt-1">Từ khóa: ${fc.keys}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== MINI GAMES ====================
+    document.querySelectorAll(".game-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playTone("click");
+        const g = btn.dataset.game;
+        document.querySelectorAll(".game-tab").forEach(b => {
+          const active = b.dataset.game === g;
+          b.className = `game-tab px-3.5 py-2 rounded-2xl text-xs font-bold cursor-pointer ${active ? "bg-sky-600 text-white" : "bg-white border border-slate-200 text-slate-700"}`;
+        });
+        document.querySelectorAll(".game-panel").forEach(p => p.classList.toggle("hidden", p.id !== `game-${g}`));
+      });
+    });
+
+    // Game 1: Doraemon matching
+    const G1_PAIRS = [
+      { id: "intro", clue: "Danh ngôn Lev Tolstoy + ẩn dụ bản giao hưởng", label: "Mở bài" },
+      { id: "ld1", clue: "Socrates + điệp cấu trúc 'Đó là...'", label: "LĐ1: Giải thích" },
+      { id: "ld2_12", clue: "M. Gorky + ngọn hải đăng + nhịp cầu", label: "LĐ2: Tầng 1–2" },
+      { id: "ld4", clue: "Ánh sáng & bóng tối + cỏ dại bào mòn", label: "LĐ4: Phê phán" },
+      { id: "outro", clue: "Tố Hữu + Sống là cho + khát vọng cống hiến", label: "Kết bài" }
+    ];
+    let g1SelectedClue = null;
+    let g1Matched = new Set();
+
+    function renderGame1() {
+      const cluesEl = document.getElementById("g1Clues");
+      const targetsEl = document.getElementById("g1Targets");
+      cluesEl.innerHTML = "";
+      targetsEl.innerHTML = "";
+      g1SelectedClue = null;
+
+      const shuffledTargets = [...G1_PAIRS].sort(() => Math.random() - 0.5);
+
+      G1_PAIRS.forEach(item => {
+        const done = g1Matched.has(item.id);
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left p-3 rounded-2xl border text-xs sm:text-sm font-semibold transition cursor-pointer ${done ? "bg-emerald-100 border-emerald-300 text-emerald-800" : "bg-white border-sky-200 hover:bg-sky-100 text-slate-800"}`;
+        btn.textContent = (done ? "✓ " : "🎒 ") + item.clue;
+        btn.disabled = done;
+        btn.onclick = () => {
+          playTone("click");
+          g1SelectedClue = item.id;
+          document.querySelectorAll("#g1Clues button").forEach(b => b.classList.remove("ring-2", "ring-sky-500"));
+          btn.classList.add("ring-2", "ring-sky-500");
+        };
+        cluesEl.appendChild(btn);
+      });
+
+      shuffledTargets.forEach(item => {
+        const done = g1Matched.has(item.id);
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left p-3 rounded-2xl border text-xs sm:text-sm font-bold transition cursor-pointer ${done ? "bg-emerald-100 border-emerald-300 text-emerald-800" : "bg-white border-slate-200 hover:bg-amber-50 text-slate-800"}`;
+        btn.textContent = (done ? "✓ " : "📍 ") + item.label;
+        btn.disabled = done;
+        btn.onclick = () => {
+          if (!g1SelectedClue) {
+            showToast("Hãy chọn 1 nhiệm vụ ở cột trái trước!");
+            return;
+          }
+          if (g1SelectedClue === item.id) {
+            playTone("ting");
+            g1Matched.add(item.id);
+            document.getElementById("g1Score").textContent = `Điểm: ${g1Matched.size}/${G1_PAIRS.length}`;
+            document.getElementById("g1Feedback").textContent = `Chính xác! "${item.label}" khớp hoàn hảo.`;
+            if (g1Matched.size === G1_PAIRS.length && !state.game1Done) {
+              state.game1Done = true;
+              state.stars += 5;
+              saveState();
+              updateHeaderProgress();
+              playTone("fanfare");
+              showToast("🎉 Hoàn thành Game 1! +5 sao từ Doraemon");
+            }
+            renderGame1();
+          } else {
+            playTone("wrong");
+            document.getElementById("g1Feedback").textContent = "Chưa đúng chặng, thử lại nhé!";
+          }
+        };
+        targetsEl.appendChild(btn);
+      });
+    }
+
+    // Game 2: Fairy fill-in-the-blanks
+    const G2_ITEMS = [
+      { prefix: "Đại văn hào Nga ", answer: "Lev Tolstoy", suffix: " từng chiêm nghiệm về dòng sông cuộc đời." },
+      { prefix: "Nơi lạnh nhất không phải là ", answer: "Bắc Cực", suffix: ", mà là nơi thiếu vắng tình thương." },
+      { prefix: "Một xã hội thiếu giá trị sống giống như ", answer: "tòa lâu đài xây trên cát", suffix: "." },
+      { prefix: "Nhà thơ ", answer: "Tố Hữu", suffix: " nhắn nhủ: Sống là cho đâu chỉ nhận riêng mình." }
+    ];
+
+    function renderGame2() {
+      const box = document.getElementById("g2Container");
+      box.innerHTML = G2_ITEMS.map((it, i) => `
+        <div class="rounded-2xl bg-white p-4 border border-pink-200 text-sm leading-relaxed">
+          <span class="font-bold text-pink-600 mr-1">Câu ${i + 1}:</span>
+          ${it.prefix}
+          <input id="g2-in-${i}" type="text" placeholder="điền từ khóa..." class="inline-block w-44 sm:w-56 px-2.5 py-1 rounded-xl border-2 border-dashed border-pink-400 bg-pink-50/60 font-bold text-slate-800 focus:outline-none" />
+          ${it.suffix}
+          <button onclick="hintGame2(${i})" class="ml-2 text-xs font-bold text-amber-600 hover:underline cursor-pointer">🪄 Gợi ý</button>
+        </div>
+      `).join("");
+      document.getElementById("g2Feedback").textContent = "";
+    }
+
+    function hintGame2(i) {
+      const ans = G2_ITEMS[i].answer;
+      const el = document.getElementById(`g2-in-${i}`);
+      el.value = ans.slice(0, Math.max(2, Math.ceil(ans.length * 0.45))) + "...";
+      playTone("click");
+    }
+
+    function checkGame2() {
+      let correct = 0;
+      G2_ITEMS.forEach((it, i) => {
+        const val = normalizeVi(document.getElementById(`g2-in-${i}`).value);
+        const target = normalizeVi(it.answer);
+        const el = document.getElementById(`g2-in-${i}`);
+        if (val && (val.includes(target) || target.includes(val))) {
+          correct++;
+          el.className = "inline-block w-44 sm:w-56 px-2.5 py-1 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800";
+        } else {
+          el.className = "inline-block w-44 sm:w-56 px-2.5 py-1 rounded-xl border-2 border-rose-400 bg-rose-50 font-bold text-rose-800";
+        }
+      });
+      document.getElementById("g2Score").textContent = `Điểm: ${correct}/${G2_ITEMS.length}`;
+      const fb = document.getElementById("g2Feedback");
+      if (correct === G2_ITEMS.length) {
+        playTone("fanfare");
+        fb.className = "mt-3 text-sm font-bold text-emerald-700";
+        fb.textContent = "✨ Phép màu thành công! Bạn nhớ trọn vẹn từ khóa bất biến!";
+        if (!state.game2Done) {
+          state.game2Done = true;
+          state.stars += 5;
+          saveState();
+          updateHeaderProgress();
+        }
+      } else {
+        playTone("ting");
+        fb.className = "mt-3 text-sm font-bold text-amber-700";
+        fb.textContent = `Bạn đúng ${correct}/${G2_ITEMS.length} ô. Bấm 🪄 Gợi ý nếu cần nhé!`;
+      }
+    }
+
+    // Game 3: Keyword hunt
+    const G3_WORDS = [
+      { text: "Lev Tolstoy", type: "fixed" },
+      { text: "chiêm nghiệm sâu sắc", type: "flex" },
+      { text: "tòa lâu đài xây trên cát", type: "fixed" },
+      { text: "cử chỉ bình dị", type: "flex" },
+      { text: "gạn đục khơi trong", type: "fixed" },
+      { text: "nhịp sống hối hả", type: "flex" },
+      { text: "Sống là cho", type: "fixed" },
+      { text: "khẳng định mạnh mẽ", type: "flex" }
+    ];
+    let g3Idx = 0;
+
+    function renderGame3() {
+      const item = G3_WORDS[g3Idx % G3_WORDS.length];
+      document.getElementById("g3Word").textContent = `"${item.text}"`;
+      document.getElementById("g3Score").textContent = `Điểm: ${state.game3Score}`;
+    }
+
+    function answerGame3(choice) {
+      const item = G3_WORDS[g3Idx % G3_WORDS.length];
+      const fb = document.getElementById("g3Feedback");
+      if (choice === item.type) {
+        playTone("ting");
+        state.game3Score += 10;
+        state.stars += 1;
+        fb.className = "mt-4 text-sm font-bold text-emerald-700";
+        fb.textContent = `Chuẩn xác! +10 điểm (+1 ⭐)`;
+      } else {
+        playTone("wrong");
+        fb.className = "mt-4 text-sm font-bold text-rose-600";
+        fb.textContent = `Chưa đúng! "${item.text}" là cụm ${item.type === "fixed" ? "Bất biến (xanh ngọc)" : "Linh hoạt (vàng)"}.`;
+      }
+      saveState();
+      updateHeaderProgress();
+      g3Idx++;
+      renderGame3();
+    }
+
+    // Game 4: 60s 4-tier ordering
+    const G4_TIERS = [
+      { tier: 1, text: "Tầng 1: Nội tâm, bản lĩnh & nhân cách cá nhân (ngọn hải đăng)" },
+      { tier: 2, text: "Tầng 2: Sưởi ấm & gắn kết các mối quan hệ (nhịp cầu nhân ái)" },
+      { tier: 3, text: "Tầng 3: Tầm vóc cộng đồng & sức mạnh nội sinh (tránh lâu đài cát)" },
+      { tier: 4, text: "Tầng 4: Giá trị vượt thời gian trước công nghệ số (chiếc la bàn)" }
+    ];
+    let g4TimerId = null;
+    let g4TimeLeft = 60;
+    let g4Picked = [];
+
+    function startGame4() {
+      clearInterval(g4TimerId);
+      g4TimeLeft = 60;
+      g4Picked = [];
+      document.getElementById("g4Timer").textContent = "60s";
+      document.getElementById("g4Feedback").textContent = "";
+      document.getElementById("g4Picked").innerHTML = "";
+
+      const pool = document.getElementById("g4Pool");
+      pool.innerHTML = "";
+      const shuffled = [...G4_TIERS].sort(() => Math.random() - 0.5);
+
+      shuffled.forEach(item => {
+        const btn = document.createElement("button");
+        btn.className = "w-full text-left p-3 rounded-2xl bg-white border border-emerald-200 hover:bg-emerald-50 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer";
+        btn.textContent = item.text;
+        btn.onclick = () => {
+          if (g4Picked.some(x => x.tier === item.tier)) return;
+          playTone("click");
+          g4Picked.push(item);
+          btn.disabled = true;
+          btn.classList.add("opacity-40");
+
+          const pickedBox = document.getElementById("g4Picked");
+          const row = document.createElement("div");
+          row.className = "p-2.5 rounded-xl bg-emerald-100 text-emerald-900 text-xs sm:text-sm font-bold";
+          row.textContent = `${g4Picked.length}. ${item.text}`;
+          pickedBox.appendChild(row);
+
+          if (g4Picked.length === 4) {
+            clearInterval(g4TimerId);
+            const ok = g4Picked.every((x, idx) => x.tier === idx + 1);
+            const fb = document.getElementById("g4Feedback");
+            if (ok) {
+              playTone("fanfare");
+              state.stars += 4;
+              saveState();
+              updateHeaderProgress();
+              fb.className = "mt-3 text-sm font-bold text-emerald-700";
+              fb.textContent = `🏆 Tuyệt đỉnh! Sắp xếp đúng 4 tầng nấc khi còn ${g4TimeLeft}s (+4 ⭐)!`;
+            } else {
+              playTone("wrong");
+              fb.className = "mt-3 text-sm font-bold text-rose-600";
+              fb.textContent = "Thứ tự chưa chuẩn Tầng 1 → Tầng 4. Bấm 'Bắt đầu lại' nhé!";
+            }
+          }
+        };
+        pool.appendChild(btn);
+      });
+
+      g4TimerId = setInterval(() => {
+        g4TimeLeft--;
+        document.getElementById("g4Timer").textContent = `${g4TimeLeft}s`;
+        if (g4TimeLeft <= 0) {
+          clearInterval(g4TimerId);
+          document.getElementById("g4Feedback").textContent = "⏰ Hết giờ! Bấm 'Bắt đầu lại' để thử thách tiếp.";
+        }
+      }, 1000);
+    }
+
+    // ==================== ESSAY BUILDER ====================
+    function applyTopicInputs() {
+      const preset = TOPIC_PRESETS[state.topic] || TOPIC_PRESETS["Lòng trắc ẩn"];
+      document.getElementById("bFamily").value = preset.family;
+      document.getElementById("bSchool").value = preset.school;
+      document.getElementById("bSocial").value = preset.social;
+      buildEssay();
+    }
+
+    function buildEssay() {
+      const X = state.topic;
+      const preset = TOPIC_PRESETS[X] || TOPIC_PRESETS["Lòng trắc ẩn"];
+      const fam = document.getElementById("bFamily").value.trim() || preset.family;
+      const sch = document.getElementById("bSchool").value.trim() || preset.school;
+      const soc = document.getElementById("bSocial").value.trim() || preset.social;
+
+      const text = `DÀN Ý & KHUNG BÀI NGHỊ LUẬN XÃ HỘI – ĐỀ: ${X.toUpperCase()}
+
+I. MỞ BÀI
+Đại văn hào Nga Lev Tolstoy từng chiêm nghiệm: "Cuộc sống là một dòng sông không ngừng chảy, và mỗi con người là một người chèo thuyền phải tự tìm lấy bến bờ ý nghĩa cho riêng mình". Giữa dòng chảy hối hả và muôn vàn biến động của thời đại hôm nay, con người không bao giờ là một hòn đảo cô độc mà luôn gắn kết máu thịt với gia đình, cộng đồng và nhịp thở nhân sinh. Nếu ví cuộc đời là một bản giao hưởng rộng lớn, thì ${X} chính là nốt nhạc ngân vang, làm nên chiều sâu nhân văn và vẻ đẹp đích thực của mỗi cá nhân. Chính vì vậy, suy ngẫm về ${X} là hành trình tự vấn để sống sâu sắc hơn, trọn vẹn hơn.
+
+II. THÂN BÀI
+1. Luận điểm 1 – Giải thích & Biểu hiện
+Triết gia cổ đại Socrates từng nhắc nhở: "Hiểu đúng bản chất của sự vật chính là khởi đầu của mọi sự khôn ngoan". Trong cuộc sống hằng ngày, ${X} hiện hữu qua những cử chỉ bình dị: đó là ${fam}; đó là ${sch}; đó là ${soc}.
+
+2. Luận điểm 2 – Bàn luận ý nghĩa theo 4 tầng nấc
+M. Gorky từng khẳng định: "Nơi lạnh nhất không phải là Bắc Cực, mà là nơi thiếu vắng tình thương".
+- Tầng 1 (Nội tâm): ${X} đánh thức hạt mầm thiện lương, tôi luyện bản lĩnh như ngọn hải đăng.
+- Tầng 2 (Gắn kết): ${X} là nhịp cầu thấu cảm, xóa nhòa nghi kị và vô tâm.
+- Tầng 3 (Cộng đồng): Tạo sức mạnh nội sinh xây dựng xã hội kỷ cương, nhân văn; tránh "tòa lâu đài xây trên cát".
+- Tầng 4 (Thời đại): Giữ giá trị vĩnh cửu như chiếc la bàn tin cậy giữa công nghệ số.
+
+3. Luận điểm 3 – Chứng minh
+Chọn 1–2 dẫn chứng xác thực trong lịch sử hoặc đời sống đương đại gắn với ${X} và phân tích ngắn gọn vì sao thuyết phục.
+
+4. Luận điểm 4 – Phê phán & Mở rộng
+Ánh sáng chỉ rực rỡ khi đặt cạnh bóng tối. Nếu ${X} nâng đỡ nhân cách, thì ${preset.contrast} như cỏ dại âm thầm bào mòn niềm tin. Cần nhìn nhận biện chứng, tránh cực đoan hoặc hình thức.
+
+5. Luận điểm 5 – Bài học nhận thức & hành động
+Lỗ Tấn từng nói: "Trên mặt đất vốn làm gì có đường, người ta đi mãi thì thành đường thôi". Mỗi người hãy bắt đầu từ: ${preset.actions}.
+
+III. KẾT BÀI
+Nhà thơ Tố Hữu từng nhắn nhủ: "Sống là cho đâu chỉ nhận riêng mình". Dẫu thời gian trôi qua và thế giới đổi thay, tinh thần ${X} vẫn mãi là chiếc la bàn tin cậy, khơi dậy khát vọng cống hiến và kiến tạo cuộc đời đáng sống.`;
+
+      document.getElementById("builtEssayOutput").value = text;
+    }
+
+    ["bFamily", "bSchool", "bSocial"].forEach(id => {
+      document.getElementById(id).addEventListener("input", buildEssay);
+    });
+
+    function copyBuiltEssay() {
+      const ta = document.getElementById("builtEssayOutput");
+      ta.select();
+      document.execCommand("copy");
+      playTone("ting");
+      showToast("📋 Đã sao chép bài nghị luận vào bộ nhớ tạm!");
+    }
+
+    function downloadEssay(ext) {
+      const content = document.getElementById("builtEssayOutput").value;
+      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `NLXH_${normalizeVi(state.topic).replace(/\s+/g, "_")}.${ext}`;
+      a.click();
+      URL.revokeObjectURL(url);
+      playTone("ting");
+      showToast(`⬇️ Đã tải file .${ext.toUpperCase()}!`);
+    }
+
+    // ==================== GLOBAL CONTROLS ====================
+    document.getElementById("topicSelect").addEventListener("change", (e) => {
+      state.topic = e.target.value;
+      saveState();
+      playTone("ting");
+      renderPassageWorkspace();
+      applyTopicInputs();
+      showToast(`🌸 Đã đổi đề [X] sang "${state.topic}"`);
+    });
+
+    document.getElementById("soundToggle").addEventListener("click", (e) => {
+      state.sound = !state.sound;
+      e.target.textContent = state.sound ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+      saveState();
+      if (state.sound) playTone("ting");
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      state.scores = {};
+      state.stars = 0;
+      state.game1Done = false;
+      state.game2Done = false;
+      state.game3Score = 0;
+      g1Matched.clear();
+      saveState();
+      updateHeaderProgress();
+      renderMap();
+      renderPassageWorkspace();
+      renderGame1();
+      renderGame2();
+      renderGame3();
+      playTone("click");
+      showToast("↺ Đã đặt lại toàn bộ tiến độ học tập!");
+    });
+
+    // ==================== INIT ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      document.getElementById("topicSelect").value = state.topic;
+      document.getElementById("soundToggle").textContent = state.sound ? "🔊 Âm thanh: Bật" : "🔇 Âm thanh: Tắt";
+      updateHeaderProgress();
+      renderMap();
+      renderPassagePills();
+      renderPassageWorkspace();
+      renderFlashcard();
+      renderMethodSteps();
+      renderGame1();
+      renderGame2();
+      renderGame3();
+      startGame4();
+      applyTopicInputs();
+    });
+  </script>
+</body>
+</html>
